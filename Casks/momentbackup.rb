@@ -15,7 +15,7 @@ cask "momentbackup" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "MomentBackup.app"
 
@@ -26,8 +26,8 @@ cask "momentbackup" do
             quit:      "com.momentbackup.app"
 
   zap trash: [
-    "~/Library/Application Support/MomentBackup",
     "~/Library/Application Support/com.momentbackup.app",
+    "~/Library/Application Support/MomentBackup",
     "~/Library/Caches/com.momentbackup.app",
     "~/Library/Caches/momentbackup",
     "~/Library/Preferences/com.momentbackup.app.plist",
