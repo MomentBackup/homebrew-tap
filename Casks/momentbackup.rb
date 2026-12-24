@@ -4,7 +4,7 @@ cask "momentbackup" do
 
   url "https://releases.momentbackup.com/v#{version}/MomentBackup_#{version}_aarch64.dmg"
   name "MomentBackup"
-  desc "Personal backup and recovery with encrypted file versions on your own storage"
+  desc "Personal backup and recovery for files and full computer images"
   homepage "https://momentbackup.com/"
 
   livecheck do
@@ -37,7 +37,7 @@ cask "momentbackup" do
   ]
 
   caveats <<~EOS
-    MomentBackup 2.0 requires macOS 12.3 or later on Apple silicon.
+    MomentBackup requires macOS 12.3 or later on Apple silicon.
     The 7-day trial asks you to sign in with an email address (no card).
     Your backups, encryption keys, and storage credentials never enter that account.
     Zapping removes local settings only; backups on your own storage are untouched.
