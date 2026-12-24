@@ -14,30 +14,33 @@ cask "momentbackup" do
     end
   end
 
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: ">= :monterey"
 
   app "MomentBackup.app"
 
-  uninstall launchctl: [
-              "com.momentbackup.scheduled-backup",
-              "com.momentbackup.scheduled-image",
-            ],
-            quit:      "com.momentbackup.app"
+  # An upgrade runs `uninstall` too, so removing the backup schedule belongs in `zap`.
+  uninstall quit: "com.momentbackup.app"
 
-  zap trash: [
-    "~/Library/Application Support/com.momentbackup.app",
-    "~/Library/Application Support/MomentBackup",
-    "~/Library/Caches/com.momentbackup.app",
-    "~/Library/Caches/momentbackup",
-    "~/Library/Preferences/com.momentbackup.app.plist",
-    "~/Library/Saved Application State/com.momentbackup.app.savedState",
-    "~/Library/WebKit/com.momentbackup.app",
-    "~/Library/WebKit/momentbackup",
-  ]
+  zap launchctl: [
+        "com.momentbackup.scheduled-backup",
+        "com.momentbackup.scheduled-image",
+      ],
+      trash:     [
+        "~/Library/Application Support/com.momentbackup.app",
+        "~/Library/Application Support/MomentBackup",
+        "~/Library/Caches/com.momentbackup.app",
+        "~/Library/Caches/momentbackup",
+        "~/Library/Preferences/com.momentbackup.app.plist",
+        "~/Library/Saved Application State/com.momentbackup.app.savedState",
+        "~/Library/WebKit/com.momentbackup.app",
+        "~/Library/WebKit/momentbackup",
+      ]
 
   caveats <<~EOS
     MomentBackup requires macOS 12.3 or later on Apple silicon.
+    If you upgraded from 2.0.1, open MomentBackup once: that sets your backup schedule again.
     The 7-day trial asks you to sign in with an email address (no card).
     Your backups, encryption keys, and storage credentials never enter that account.
     Zapping removes local settings only; backups on your own storage are untouched.
