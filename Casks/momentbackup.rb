@@ -1,6 +1,6 @@
 cask "momentbackup" do
-  version "3.4.2"
-  sha256 "9dfced17675601a6a8d09c87cbe24f7c63d3001db2cff336e108139612300035"
+  version "3.5.0"
+  sha256 "da8bca1e2a94aad586b91e0aec1b73db347adbdad1c17e31dfbc557895d68f6e"
 
   url "https://releases.momentbackup.com/v#{version}/MomentBackup_#{version}_aarch64.dmg"
   name "MomentBackup"
